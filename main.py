@@ -27,14 +27,14 @@ SEGMENTS = {
 
 # List all your courses.
 COURSES = [   
-    {"venue": "LH", "slot": "P", "segment": "1-6", "name": "Data Structures & Applications - P"},
-    {"venue": "LH", "slot": "D", "segment": "5-6", "name": "Intro to Metric Spaces - D"},
-    {"venue": "LH", "slot": "A", "segment": "1-6", "name": "Numerical Analysis - A"},
-    {"venue": "LH", "slot": "C", "segment": "1-6", "name": "Foundations of ML - C"},
-    {"venue": "LH", "slot": "R", "segment": "3-4", "name": "DBMS 1 - R"},
-    {"venue": "LH", "slot": "E", "segment": "1-6", "name": "LSSP - E"},
-    {"venue": "LH", "slot": "R", "segment": "5-6", "name": "Concentration Inequalities - R"},
-    {"venue": "LH", "slot": "Q", "segment": "1-4", "name": "Environmental Chemistry - Q"},
+    {"venue": "LHC-6",     "slot": "P", "segment": "1-6", "name": "Data Structures & Applications - P"},
+    {"venue": "LHC-1",     "slot": "D", "segment": "5-6", "name": "Intro to Metric Spaces - D"},
+    {"venue": "LHC-2",     "slot": "A", "segment": "1-6", "name": "Numerical Analysis - A"},
+    {"venue": "LHC-6",     "slot": "C", "segment": "1-6", "name": "Foundations of ML - C"},
+    {"venue": "LHC-4",     "slot": "R", "segment": "3-4", "name": "DBMS 1 - R"},
+    {"venue": "LHC-4",     "slot": "E", "segment": "1-6", "name": "LSSP - E"},
+    {"venue": "ALH-1",     "slot": "R", "segment": "1-2", "name": "Concentration Inequalities - R"},
+    {"venue": "LHC-5",     "slot": "Q", "segment": "1-4", "name": "Environmental Chemistry - Q"},
 ]
 
 # --- END OF USER CONFIGURATION ---
@@ -136,6 +136,7 @@ def authenticate_google():
             token.write(creds.to_json())
     
     try:
+        print("Trying to connect to calendar service")
         service = build("calendar", "v3", credentials=creds)
         print("✅ Successfully connected to Google Calendar API.")
         return service
